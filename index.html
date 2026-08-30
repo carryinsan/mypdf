@@ -1,1610 +1,484 @@
+
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cricket Analyzer - Investigatory Project Studio</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Academic, Sanskrit & Code Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Noto+Serif+Devanagari:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- html2pdf.js for direct PDF rendering -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
+    <title>CLAT UG March 2026 Current Affairs Quiz</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <style>
-        :root {
-            --doc-font-serif: 'EB Garamond', Georgia, serif;
-            --doc-font-title: 'Cinzel', 'Times New Roman', serif;
-            --doc-font-body: 'Merriweather', Georgia, serif;
-            --doc-font-sans: 'Inter', sans-serif;
-            --doc-font-code: 'JetBrains Mono', monospace;
-            --doc-font-sanskrit: 'Noto Serif Devanagari', 'EB Garamond', serif;
-        }
-
         body {
-            font-family: var(--doc-font-sans);
-            background-color: #0b0f19;
-            color: #1e293b;
-            margin: 0;
-            padding: 0;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-        }
-
-        /* Strict Fixed A4 Dimension Page Containers (210mm x 297mm) */
-        .a4-page {
-            width: 210mm;
-            height: 297mm;
-            max-height: 297mm;
-            min-height: 297mm;
-            padding: 16mm 18mm 14mm 18mm;
-            margin: 0 auto 30px auto;
-            background: #ffffff;
-            position: relative;
-            box-sizing: border-box;
-            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-            page-break-inside: avoid;
-            page-break-after: always;
-            break-after: page;
-        }
-
-        /* Double Academic Border */
-        .academic-border {
-            position: absolute;
-            top: 8mm;
-            left: 8mm;
-            right: 8mm;
-            bottom: 8mm;
-            border: 2px solid #1e293b;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .academic-border::after {
-            content: '';
-            position: absolute;
-            top: 2.5px;
-            left: 2.5px;
-            right: 2.5px;
-            bottom: 2.5px;
-            border: 1px solid #64748b;
-        }
-
-        .serif-title { font-family: var(--doc-font-title); }
-        .serif-body { font-family: var(--doc-font-body); }
-        .serif-formal { font-family: var(--doc-font-serif); }
-        .code-font { font-family: var(--doc-font-code); }
-        .sanskrit-font { font-family: var(--doc-font-sanskrit); }
-
-        /* Universal Inline Editable Elements */
-        [contenteditable="true"] {
-            outline: none;
-            transition: background-color 0.2s, box-shadow 0.2s;
-            border-radius: 2px;
-            padding: 1px 2px;
-        }
-        .edit-mode-active [contenteditable="true"]:hover {
-            background-color: rgba(59, 130, 246, 0.1);
-            outline: 1px dashed #3b82f6;
-            cursor: text;
-        }
-        .edit-mode-active [contenteditable="true"]:focus {
-            background-color: rgba(59, 130, 246, 0.15);
-            outline: 2px solid #2563eb;
-        }
-
-        /* Draggable & Floating Image Studio Layer */
-        .floating-image-wrapper {
-            position: absolute;
-            cursor: move;
-            user-select: none;
-            z-index: 25;
+            justify-content: center;
+            align-items: flex-start; /* Align to top for better content visibility */
+            min-height: 100vh;
+            padding: 2rem;
             box-sizing: border-box;
-            border: 1px dashed transparent;
-            transition: border-color 0.2s;
         }
-        .floating-image-wrapper:hover,
-        .floating-image-wrapper.active-floating {
-            border: 2px dashed #0284c7;
+        .quiz-container {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
         }
-        .floating-image-wrapper .resize-handle {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: #0284c7;
-            border: 1px solid white;
-            border-radius: 50%;
-            display: none;
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: #2d3748;
         }
-        .floating-image-wrapper.active-floating .resize-handle {
+        .option-button {
             display: block;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0.75rem;
+            border: 1px solid #cbd5e0;
+            background-color: #f7fafc;
+            color: #4a5568;
+            font-size: 1.1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
         }
-        .resize-handle.handle-br { bottom: -5px; right: -5px; cursor: se-resize; }
-        .resize-handle.handle-tr { top: -5px; right: -5px; cursor: ne-resize; }
-        .resize-handle.handle-bl { bottom: -5px; left: -5px; cursor: sw-resize; }
-        .resize-handle.handle-tl { top: -5px; left: -5px; cursor: nw-resize; }
-
-        .image-controls-toolbar {
-            position: absolute;
-            top: -38px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #0f172a;
-            color: white;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-size: 11px;
-            display: none;
-            gap: 6px;
-            align-items: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            white-space: nowrap;
-            z-index: 30;
+        .option-button:hover:not(.correct):not(.incorrect) {
+            background-color: #e2e8f0;
+            border-color: #a0aec0;
         }
-        .floating-image-wrapper.active-floating .image-controls-toolbar {
+        .option-button.selected {
+            border-color: #4299e1;
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+            font-weight: 600;
+        }
+        .option-button.correct {
+            background-color: #c6f6d5;
+            border-color: #38a169;
+            color: #2f855a;
+            font-weight: 600;
+        }
+        .option-button.incorrect {
+            background-color: #fed7d7;
+            border-color: #e53e3e;
+            color: #c53030;
+            font-weight: 600;
+        }
+        .feedback-message {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            min-height: 2rem; /* To prevent layout shift */
+        }
+        .feedback-message.correct-text {
+            color: #38a169;
+        }
+        .feedback-message.incorrect-text {
+            color: #e53e3e;
+        }
+        .explanation-text {
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: #4a5568;
+            text-align: left;
+            background-color: #edf2f7;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #4299e1;
+        }
+        .control-buttons {
+            margin-top: 2rem;
             display: flex;
+            justify-content: space-between;
+            gap: 1rem;
         }
-
-        /* Print Media Styles */
-        @media print {
-            body {
-                background: white !important;
-                padding: 0 !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .a4-page {
-                width: 210mm !important;
-                height: 297mm !important;
-                max-height: 297mm !important;
-                min-height: 297mm !important;
-                margin: 0 !important;
-                padding: 16mm 18mm 14mm 18mm !important;
-                box-shadow: none !important;
-                page-break-after: always !important;
-                break-after: page !important;
-                page-break-inside: avoid !important;
-            }
-            .floating-image-wrapper {
-                border: none !important;
-            }
-            .resize-handle, .image-controls-toolbar, .no-print-guide {
-                display: none !important;
-            }
+        .control-buttons button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
         }
-
-        @page {
-            size: A4 portrait;
-            margin: 0;
+        .control-buttons .next-button {
+            background-color: #4299e1;
+            color: white;
         }
-
-        /* Custom Scrollbars */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .control-buttons .next-button:hover {
+            background-color: #2b6cb0;
+        }
+        .control-buttons .show-answer-button {
+            background-color: #a0aec0;
+            color: white;
+        }
+        .control-buttons .show-answer-button:hover {
+            background-color: #718096;
+        }
+        .score-display {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        .quiz-end-message {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+        }
+        .restart-button {
+            background-color: #48bb78;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .restart-button:hover {
+            background-color: #38a169;
+        }
     </style>
 </head>
-
-<body class="h-full flex flex-col overflow-hidden edit-mode-active">
-
-    <!-- Top Action Bar -->
-    <header class="bg-slate-900 border-b border-slate-800 text-white flex items-center justify-between px-5 py-2.5 no-print z-50 flex-shrink-0 shadow-xl">
-        <div class="flex items-center space-x-3">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white text-base shadow">
-                <i class="fa-solid fa-baseball-bat-ball"></i>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-8">
+    <div class="quiz-container">
+        <h1 class="text-3xl font-bold mb-8 text-blue-700">CLAT UG March 2026 Current Affairs Quiz</h1>
+        
+        <div id="quiz-content">
+            <p id="question-number" class="text-lg text-gray-600 mb-4"></p>
+            <p id="question-text" class="question-text"></p>
+            <div id="options-container" class="mb-6">
+                <!-- Options will be loaded here -->
             </div>
-            <div>
-                <h1 class="font-bold text-sm tracking-wide flex items-center gap-2">
-                    <span>Cricket Analyzer Project Studio</span>
-                    <span class="text-[9px] uppercase bg-emerald-500/20 text-emerald-300 font-semibold px-2 py-0.5 rounded border border-emerald-500/30">CBSE Class 12 IP</span>
-                </h1>
-                <p class="text-[11px] text-slate-400">Bhagwati International Public School, Patan &bull; Vaidik P Nayak</p>
+            <p id="feedback-message" class="feedback-message"></p>
+            <div id="explanation-container" class="explanation-text hidden"></div>
+
+            <div class="control-buttons">
+                <button id="show-answer-btn" class="show-answer-button" onclick="showAnswer()">Show Answer</button>
+                <button id="next-question-btn" class="next-button" onclick="nextQuestion()" disabled>Next Question</button>
             </div>
         </div>
 
-        <div class="flex items-center space-x-2">
-            <!-- Free Floating Image Uploader Button -->
-            <label class="px-3 py-1.5 bg-sky-700 hover:bg-sky-600 text-white rounded-lg text-xs font-semibold transition border border-sky-600 flex items-center space-x-1.5 cursor-pointer shadow">
-                <i class="fa-solid fa-file-image text-sky-200"></i>
-                <span>+ Add Floating Image</span>
-                <input type="file" id="free-image-input" accept="image/*" class="hidden" onchange="spawnFloatingImage(event)">
-            </label>
-
-            <!-- Toggle Live Edit Mode -->
-            <button onclick="toggleEditMode()" id="btn-edit-mode" class="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-emerald-100 rounded-lg text-xs font-semibold transition border border-emerald-600 flex items-center space-x-1.5 shadow">
-                <i class="fa-solid fa-pen-to-square text-emerald-300"></i>
-                <span id="text-edit-mode">Text Edit: ON</span>
-            </button>
-
-            <!-- Quick Data Sync Modal Trigger -->
-            <button onclick="toggleSidePanel('details')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold transition border border-slate-700 flex items-center space-x-1.5">
-                <i class="fa-solid fa-sliders text-teal-400"></i>
-                <span>Auto-Fill Info</span>
-            </button>
-
-            <!-- Zoom Controls -->
-            <div class="hidden lg:flex items-center bg-slate-800 rounded-lg border border-slate-700 p-0.5">
-                <button onclick="zoomDocument(0.9)" class="p-1 hover:bg-slate-700 rounded text-slate-300 text-xs px-2" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
-                <span id="zoom-level-text" class="text-[11px] font-mono px-2 text-slate-300">100%</span>
-                <button onclick="zoomDocument(1.1)" class="p-1 hover:bg-slate-700 rounded text-slate-300 text-xs px-2" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
-            </div>
-
-            <!-- Print / Direct PDF Generation -->
-            <button onclick="window.print()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-semibold transition shadow flex items-center space-x-1.5">
-                <i class="fa-solid fa-print"></i>
-                <span>Print</span>
-            </button>
-
-            <button onclick="exportPerfectA4PDF()" id="pdf-export-btn" class="px-3.5 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-lg text-xs font-bold transition shadow-lg flex items-center space-x-1.5">
-                <i class="fa-solid fa-file-pdf text-sm"></i>
-                <span>Export Strict A4 PDF</span>
-            </button>
+        <div id="quiz-results" class="hidden">
+            <p class="quiz-end-message">Quiz Completed!</p>
+            <p id="final-score" class="score-display mb-8"></p>
+            <button class="restart-button" onclick="restartQuiz()">Restart Quiz</button>
         </div>
-    </header>
-
-    <!-- Main Workspace Container (Sidebar Drawer + Centered A4 Document) -->
-    <div class="flex-1 flex overflow-hidden relative">
-
-        <!-- Sidebar: Student & Project Quick Metadata -->
-        <aside id="side-panel-details" class="w-80 bg-slate-900 border-r border-slate-800 text-slate-200 flex flex-col z-40 transition-all duration-300 no-print flex-shrink-0 absolute h-full left-0 shadow-2xl -translate-x-full">
-            <div class="p-3.5 border-b border-slate-800 flex justify-between items-center bg-slate-950">
-                <h3 class="font-bold text-xs text-white flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-emerald-400"></i>
-                    <span>Batch Replace Project Metadata</span>
-                </h3>
-                <button onclick="toggleSidePanel('details')" class="text-slate-400 hover:text-white text-sm">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="p-4 overflow-y-auto space-y-3 flex-1 text-xs">
-                <div>
-                    <label class="block font-semibold text-slate-400 uppercase tracking-wider mb-1">Student Name</label>
-                    <input type="text" id="input-student-name" value="Vaidik P Nayak" oninput="updateLiveText()" class="w-full bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-white focus:ring-1 focus:ring-emerald-500">
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="block font-semibold text-slate-400 uppercase tracking-wider mb-1">Roll Number</label>
-                        <input type="text" id="input-roll-no" value="22" oninput="updateLiveText()" class="w-full bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-white">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-slate-400 uppercase tracking-wider mb-1">Class & Stream</label>
-                        <input type="text" id="input-class-name" value="XII – Science" oninput="updateLiveText()" class="w-full bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-white">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="block font-semibold text-slate-400 uppercase tracking-wider mb-1">Session</label>
-                        <input type="text" id="input-session-year" value="2026-27" oninput="updateLiveText()" class="w-full bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-white">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-slate-400 uppercase tracking-wider mb-1">Subject Teacher</label>
-                        <input type="text" id="input-teacher-name" value="Ms. Komal Trivedi" oninput="updateLiveText()" class="w-full bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-white">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block font-semibold text-slate-400 uppercase tracking-wider mb-1">Principal Name</label>
-                    <input type="text" id="input-principal-name" value="Mr. Chirag Patel" oninput="updateLiveText()" class="w-full bg-slate-800 border border-slate-700 rounded px-2.5 py-1.5 text-white">
-                </div>
-
-                <div class="bg-slate-800/90 p-3 rounded-lg border border-slate-700 text-[11px] text-slate-300 space-y-1.5">
-                    <p class="font-bold text-emerald-400 flex items-center gap-1">
-                        <i class="fa-solid fa-i-cursor"></i> Direct Inline Editing Enabled
-                    </p>
-                    <p class="text-slate-400 leading-normal">
-                        You can directly click any word, title, table cell, or paragraph in the document to edit it instantly.
-                    </p>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Main Document Scroll Canvas -->
-        <main class="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-950 flex flex-col items-center">
-            
-            <div id="document-scale-wrapper" class="origin-top transition-transform duration-200">
-                <div id="full-investigatory-project" class="flex flex-col items-center">
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 1: COVER PAGE (EXACT SCHOOL SAMPLE LAYOUT) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-1">
-                        <div class="academic-border"></div>
-
-                        <!-- School Header Section -->
-                        <div class="text-center relative z-10 pt-1 space-y-1">
-                            <!-- Bhagwati School Logo Slot -->
-                            <div class="mx-auto w-24 h-24 mb-1 relative flex items-center justify-center cursor-pointer group" title="Click to Insert / Replace School Logo">
-                                <label class="w-full h-full border-2 border-dashed border-amber-600/50 rounded-full bg-amber-50/20 overflow-hidden flex flex-col items-center justify-center p-1 cursor-pointer hover:border-amber-600 transition">
-                                    <img id="img-slot-logo" src="" alt="Bhagwati Logo" class="hidden w-full h-full object-contain">
-                                    <div id="logo-placeholder-overlay" class="flex flex-col items-center justify-center text-center">
-                                        <i class="fa-solid fa-school text-xl text-amber-800 mb-0.5"></i>
-                                        <span class="text-[8px] font-bold text-slate-700 uppercase tracking-tighter">School Logo Slot</span>
-                                        <span class="text-[7.5px] text-amber-800 underline">Tap to Upload</span>
-                                    </div>
-                                    <input type="file" accept="image/*" class="hidden" onchange="loadStaticSlotImage(event, 'img-slot-logo', 'logo-placeholder-overlay')">
-                                </label>
-                            </div>
-
-                            <h1 contenteditable="true" id="doc-school-name" class="serif-title text-lg font-extrabold text-slate-900 uppercase tracking-wider leading-tight">
-                                BHAGWATI INTERNATIONAL PUBLIC SCHOOL, PATAN
-                            </h1>
-                            <p contenteditable="true" id="doc-school-sub" class="serif-formal text-xs font-semibold text-slate-700 italic">
-                                Dr. Indu Dayal Meshri Primary English School
-                            </p>
-
-                            <!-- Authentic Sanskrit Shlokas -->
-                            <div class="pt-1 text-center space-y-0.5">
-                                <p contenteditable="true" class="sanskrit-font text-emerald-900 tracking-wide text-xs font-bold">
-                                    "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते ।"
-                                </p>
-                                <p contenteditable="true" class="sanskrit-font text-slate-800 text-[11px] font-semibold">
-                                    "विद्या हि सर्वसाधिका । Learning is all accomplishing."
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Center Project Title Block -->
-                        <div class="text-center my-auto py-4 relative z-10">
-                            <div class="inline-block border-y-2 border-slate-900 py-3.5 px-8 max-w-lg mx-auto">
-                                <h3 contenteditable="true" class="serif-title text-[11px] font-bold uppercase tracking-[0.25em] text-slate-600 mb-1.5">
-                                    INVESTIGATORY PROJECT ON
-                                </h3>
-                                <h2 contenteditable="true" id="doc-proj-title-1" class="serif-title text-2xl font-black text-slate-950 tracking-wide">
-                                    "Cricket Analyzer."
-                                </h2>
-                            </div>
-                        </div>
-
-                        <!-- Footer Details: Guided By & Submitted By -->
-                        <div class="relative z-10 border-t-2 border-slate-800 pt-3 pb-1 text-slate-900">
-                            <div class="grid grid-cols-2 gap-6 text-xs">
-                                <div>
-                                    <p contenteditable="true" class="serif-title font-bold text-slate-600 uppercase tracking-wider text-[10px]">Guided By:</p>
-                                    <p contenteditable="true" id="doc-teacher-1" class="serif-body font-bold text-sm text-slate-900 mt-1">Ms. Komal Trivedi</p>
-                                    <p contenteditable="true" class="serif-formal text-[11px] text-slate-600 italic">PGT Informatics Practices</p>
-                                </div>
-                                <div class="text-right">
-                                    <p contenteditable="true" class="serif-title font-bold text-slate-600 uppercase tracking-wider text-[10px]">Submitted By:</p>
-                                    <p contenteditable="true" id="doc-student-1" class="serif-body font-bold text-sm text-slate-900 mt-1">Vaidik P Nayak</p>
-                                    <p contenteditable="true" class="serif-formal text-[11px] text-slate-700">Roll Number: <span id="doc-roll-1" class="font-bold text-slate-900">22</span></p>
-                                    <p contenteditable="true" class="serif-formal text-[11px] text-slate-700">Class: <span id="doc-class-1" class="font-bold text-slate-900">XII – Science</span></p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 2: CERTIFICATE (EXACT WORDING FROM SAMPLE) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-2">
-                        <div class="academic-border"></div>
-
-                        <!-- Header -->
-                        <div class="text-center pt-2 relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-xl font-black tracking-[0.2em] text-slate-950 uppercase border-b-2 border-slate-900 pb-2 inline-block px-10">
-                                CERTIFICATE
-                            </h2>
-                        </div>
-
-                        <!-- Body Content -->
-                        <div class="serif-formal text-[15px] leading-relaxed text-slate-900 space-y-6 px-4 my-auto relative z-10 text-justify">
-                            <p contenteditable="true">
-                                This is certifying that, <strong class="underline decoration-slate-600 underline-offset-4" id="doc-student-2">Mr. Vaidik P Nayak</strong>, the student of class <strong id="doc-class-2">XII – Science</strong>, Exam no. <span class="border-b border-dotted border-slate-700 inline-block w-32 text-center font-mono font-bold">&nbsp;</span>, on the project titled <strong class="italic" id="doc-proj-title-2">"Cricket Analyzer"</strong> held in Bhagwati International Public School in session <strong id="doc-session-2">2026-27</strong>.
-                            </p>
-                            <p contenteditable="true">
-                                He worked sincerely under the guidance of faculty and prepared this dissertation.
-                            </p>
-                            <p contenteditable="true">
-                                This original work carried out by him and he is thankfully acknowledged to the references that he has taken from his study.
-                            </p>
-                        </div>
-
-                        <!-- Triple Signatures -->
-                        <div class="relative z-10 pt-8 pb-3 px-2">
-                            <div class="grid grid-cols-3 gap-4 text-center">
-                                <div>
-                                    <div class="border-t-2 border-slate-900 pt-1.5">
-                                        <p contenteditable="true" class="serif-title font-bold text-[10px] uppercase tracking-wider text-slate-900">SIGNATURE</p>
-                                        <p contenteditable="true" class="serif-formal text-[10px] text-slate-600 mt-0.5">(External Teacher)</p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="border-t-2 border-slate-900 pt-1.5">
-                                        <p contenteditable="true" class="serif-title font-bold text-[10px] uppercase tracking-wider text-slate-900">SIGNATURE</p>
-                                        <p contenteditable="true" id="doc-teacher-sig" class="serif-formal text-[10px] text-slate-600 mt-0.5">(Ms. Komal Trivedi)</p>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="border-t-2 border-slate-900 pt-1.5">
-                                        <p contenteditable="true" class="serif-title font-bold text-[10px] uppercase tracking-wider text-slate-900">SIGNATURE</p>
-                                        <p contenteditable="true" id="doc-principal-sig" class="serif-formal text-[10px] text-slate-600 mt-0.5">(Mr. Chirag Patel)</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 3: ACKNOWLEDGEMENT (EXACT WORDING FROM SAMPLE) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-3">
-                        <div class="academic-border"></div>
-
-                        <!-- Header -->
-                        <div class="text-center pt-2 relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-xl font-black tracking-[0.2em] text-slate-950 uppercase border-b-2 border-slate-900 pb-2 inline-block px-10">
-                                ACKNOWLEDGEMENT
-                            </h2>
-                        </div>
-
-                        <!-- Body Content -->
-                        <div class="serif-formal text-[14px] leading-relaxed text-slate-900 space-y-4 px-4 my-auto relative z-10 text-justify">
-                            <p contenteditable="true">
-                                First of all my sincere thank goes to almighty god support me in my way.
-                            </p>
-                            <p contenteditable="true">
-                                Apart from my effort the success of any project depends largely on the encouragement of many other. I took this opportunity to express my gratitude to the people who have been instrumental in the successful completion of this project.
-                            </p>
-                            <p contenteditable="true">
-                                I am thankful to <strong id="doc-principal-ack">Mr. Chirag Patel</strong> the principal of Bhagwati International Public School.
-                            </p>
-                            <p contenteditable="true">
-                                I would like to show my greatest appreciation to <strong id="doc-teacher-ack">Ms. Komal Trivedi</strong>. I feel motivated and encouraged every time when I attend her class. Without her encouragement and guidance this project would not have materialized.
-                            </p>
-                            <p contenteditable="true">
-                                The guidance and support I received from my classmate. I'm grateful for their constant support and help. I also owe deep sense of gratitude to my parents.
-                            </p>
-                        </div>
-
-                        <!-- Student Signature -->
-                        <div class="relative z-10 text-right pr-6 pb-4">
-                            <p contenteditable="true" id="doc-student-ack" class="serif-body font-bold text-base text-slate-950 underline decoration-slate-400 underline-offset-4">
-                                Vaidik P Nayak
-                            </p>
-                            <p contenteditable="true" class="serif-formal text-[11px] text-slate-600 mt-0.5">Class XII – Science</p>
-                        </div>
-                    </section>
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 4: VISUAL FRONTISPIECE (CRICKET GRAPHIC DIVIDER) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-4">
-                        <div class="academic-border"></div>
-
-                        <div class="text-center pt-2 relative z-10">
-                            <h3 contenteditable="true" class="serif-title text-[10px] font-bold text-slate-500 uppercase tracking-widest">INFORMATICS PRACTICES PROJECT</h3>
-                            <h2 contenteditable="true" class="serif-title text-xl font-black text-slate-900 uppercase tracking-wider mt-0.5">
-                                CRICKET ANALYZER
-                            </h2>
-                            <p contenteditable="true" class="serif-formal text-[11px] italic text-slate-600">Performance & Match Statistics System</p>
-                        </div>
-
-                        <!-- Frontispiece Photo Slot -->
-                        <div class="relative z-10 my-auto px-2">
-                            <label class="block border-4 border-slate-900 p-1.5 bg-slate-100 shadow-lg rounded-sm cursor-pointer group">
-                                <div class="w-full h-[280px] bg-slate-900 overflow-hidden relative flex items-center justify-center">
-                                    <img id="img-slot-frontispiece" src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=80" alt="Cricket Stadium Graphic" class="w-full h-full object-cover">
-                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[9px] px-2 py-0.5 rounded no-print">
-                                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Tap to Replace
-                                    </div>
-                                </div>
-                                <input type="file" accept="image/*" class="hidden" onchange="loadStaticSlotImage(event, 'img-slot-frontispiece')">
-                            </label>
-                            <p contenteditable="true" class="serif-formal text-[11px] text-center text-slate-600 mt-2 italic">
-                                Figure: Automated Data Analysis of Batting, Bowling, and Match Performances in Python
-                            </p>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-center pb-2 text-[10px] serif-title font-bold text-slate-500 uppercase tracking-widest">
-                            BHAGWATI INTERNATIONAL PUBLIC SCHOOL &bull; PATAN
-                        </div>
-                    </section>
-
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 5: INDEX -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-5">
-                        <div class="academic-border"></div>
-
-                        <div class="text-center pt-2 pb-1.5 border-b-2 border-slate-900 relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-xl font-black tracking-[0.2em] text-slate-950 uppercase">
-                                INDEX
-                            </h2>
-                        </div>
-
-                        <div class="serif-formal text-[14px] text-slate-900 px-4 my-auto relative z-10 space-y-3">
-                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-400 py-1">
-                                <span contenteditable="true" class="font-semibold">1. Brief overview of project</span>
-                                <span contenteditable="true" class="font-bold font-mono text-xs text-slate-700">Page 6</span>
-                            </div>
-                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-400 py-1">
-                                <span contenteditable="true" class="font-semibold">2. Need of computerization</span>
-                                <span contenteditable="true" class="font-bold font-mono text-xs text-slate-700">Page 7</span>
-                            </div>
-                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-400 py-1">
-                                <span contenteditable="true" class="font-semibold">3. Software and hardware requirement</span>
-                                <span contenteditable="true" class="font-bold font-mono text-xs text-slate-700">Page 8</span>
-                            </div>
-                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-400 py-1">
-                                <span contenteditable="true" class="font-semibold">4. Advantages & Disadvantages of project</span>
-                                <span contenteditable="true" class="font-bold font-mono text-xs text-slate-700">Page 9</span>
-                            </div>
-                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-400 py-1">
-                                <span contenteditable="true" class="font-semibold">5. Source code in python (CSVs & Core Logic)</span>
-                                <span contenteditable="true" class="font-bold font-mono text-xs text-slate-700">Page 10–12</span>
-                            </div>
-                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-400 py-1">
-                                <span contenteditable="true" class="font-semibold">6. Output screens & Terminal execution (Parts 1–4)</span>
-                                <span contenteditable="true" class="font-bold font-mono text-xs text-slate-700">Page 13–14</span>
-                            </div>
-                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-400 py-1">
-                                <span contenteditable="true" class="font-semibold">7. Matplotlib Statistical charts</span>
-                                <span contenteditable="true" class="font-bold font-mono text-xs text-slate-700">Page 15</span>
-                            </div>
-                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-400 py-1">
-                                <span contenteditable="true" class="font-semibold">8. Limitations & Future enhancement</span>
-                                <span contenteditable="true" class="font-bold font-mono text-xs text-slate-700">Page 16</span>
-                            </div>
-                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-400 py-1">
-                                <span contenteditable="true" class="font-semibold">9. Bibliography</span>
-                                <span contenteditable="true" class="font-bold font-mono text-xs text-slate-700">Page 16</span>
-                            </div>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-center pb-1 text-[10px] serif-title text-slate-400">
-                            Bhagwati International Public School, Patan &bull; Page 5
-                        </div>
-                    </section>
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 6: BRIEF OVERVIEW OF PROJECT -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-6">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                BRIEF OVERVIEW OF PROJECT
-                            </h2>
-                        </div>
-
-                        <div class="serif-formal text-[14px] leading-relaxed text-slate-900 space-y-4 my-auto px-2 relative z-10 text-justify">
-                            <p contenteditable="true">
-                                The <strong>Cricket Analyzer</strong> system is engineered to generalize and simplify the analysis and record-keeping of cricket matches, including player statistics, team performance metrics, match summaries, strike rates, economy rates, and comparative performance evaluations which need to be processed regularly.
-                            </p>
-                            <p contenteditable="true">
-                                To provide an efficient, fast, reliable, and user-friendly system is the basic motto behind this exercise. The main aim of the entire activity is to automate the process of cricket data analysis, maintain detailed player profiles, track match outcomes, analyze batting and bowling performances, and generate statistical insights and visual reports effortlessly.
-                            </p>
-                            <p contenteditable="true">
-                                The software utilizes the robust Python data science ecosystem—principally <strong>Pandas</strong> for tabular data ingestion, filtering, and aggregation, alongside <strong>Matplotlib</strong> for visual plotting of statistical trends such as run progressions and bowling impacts.
-                            </p>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 6
-                        </div>
-                    </section>
-
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 7: NEED OF COMPUTERIZATION -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-7">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                NEED OF COMPUTERIZATION
-                            </h2>
-                        </div>
-
-                        <div class="serif-formal text-[14px] leading-relaxed text-slate-900 space-y-4 my-auto px-2 relative z-10 text-justify">
-                            <p contenteditable="true">
-                                Computers are used extensively in modern sports to process massive volumes of match data, calculate dynamic performance metrics, and deliver real-time statistical insights.
-                            </p>
-                            <p contenteditable="true">
-                                In cricket, computerization is essential for accurately tracking complex player attributes, such as batting strike rates, bowling averages, economy rates, and cumulative run progressions, which are inherently prone to human calculation errors when handled manually.
-                            </p>
-                            <p contenteditable="true">
-                                Analysts, coaches, and team management rely on specialized computerized data systems to evaluate individual forms, scout opposition weaknesses, and make data-driven tactical decisions before and during matches.
-                            </p>
-                            <p contenteditable="true">
-                                Furthermore, computerized tools enable graphical visualization and trend forecasting, transforming raw scorecards into actionable visual charts that are critical for strategic planning, team selection, and post-match performance reviews.
-                            </p>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 7
-                        </div>
-                    </section>
-
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 8: HARDWARE AND SOFTWARE REQUIREMENTS -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-8">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                HARDWARE AND SOFTWARE REQUIREMENTS
-                            </h2>
-                        </div>
-
-                        <div class="serif-formal text-[13.5px] text-slate-900 space-y-5 my-auto px-2 relative z-10">
-                            <!-- Hardware Box -->
-                            <div>
-                                <h3 contenteditable="true" class="serif-title text-xs font-bold text-slate-900 uppercase tracking-wider mb-1.5 border-b border-slate-300 pb-0.5">
-                                    Hardware Requirements:
-                                </h3>
-                                <ul class="list-disc pl-5 space-y-1.5 text-[12.5px]">
-                                    <li contenteditable="true"><strong>Operating System:</strong> Supports all known operating systems, such as Microsoft Windows 10/11, Linux distributions, macOS etc.</li>
-                                    <li contenteditable="true"><strong>Computer:</strong> 2 GB+ RAM recommended, minimum 64-bit multi-core processor, high-definition monitor display with minimum resolution of 1024×768, standard keyboard and mouse.</li>
-                                    <li contenteditable="true"><strong>Hard Drive:</strong> Minimum 10 GB of free storage space formatted in NTFS or ext4 to store CSV datasets, python scripts, and exported analytical plots.</li>
-                                </ul>
-                            </div>
-
-                            <!-- Software Box -->
-                            <div>
-                                <h3 contenteditable="true" class="serif-title text-xs font-bold text-slate-900 uppercase tracking-wider mb-1.5 border-b border-slate-300 pb-0.5">
-                                    Software Requirements:
-                                </h3>
-                                <ul class="space-y-1.5 text-[12.5px]">
-                                    <li contenteditable="true" class="flex items-start gap-1.5">
-                                        <span class="text-emerald-700 font-bold">&#10003;</span>
-                                        <span>Software is designed to run smoothly on any platform supporting Python 3.8.X or higher.</span>
-                                    </li>
-                                    <li contenteditable="true" class="flex items-start gap-1.5">
-                                        <span class="text-emerald-700 font-bold">&#10003;</span>
-                                        <span><strong>Required Python libraries:</strong> <code>pandas</code>, <code>matplotlib.pyplot</code>, and <code>numpy</code>.</span>
-                                    </li>
-                                    <li contenteditable="true" class="flex items-start gap-1.5">
-                                        <span class="text-emerald-700 font-bold">&#10003;</span>
-                                        <span><strong>Required software to open CSV files:</strong> Microsoft Excel, LibreOffice Calc, or standard Notepad.</span>
-                                    </li>
-                                    <li contenteditable="true" class="flex items-start gap-1.5">
-                                        <span class="text-emerald-700 font-bold">&#10003;</span>
-                                        <span><strong>IDEs / Editors to execute code:</strong> IDLE, VS Code, PyCharm, or Jupyter Notebook.</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 8
-                        </div>
-                    </section>
-
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 9: ADVANTAGES & DISADVANTAGES -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-9">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                ADVANTAGES & DISADVANTAGES
-                            </h2>
-                        </div>
-
-                        <div class="serif-formal text-[13.5px] text-slate-900 space-y-5 my-auto px-2 relative z-10">
-                            <!-- Advantages -->
-                            <div>
-                                <h3 contenteditable="true" class="serif-title text-xs font-bold text-emerald-900 uppercase tracking-wider mb-1.5 border-b border-emerald-200 pb-0.5">
-                                    ADVANTAGES
-                                </h3>
-                                <ol class="list-decimal pl-5 space-y-1.5 text-[12.5px] leading-relaxed text-justify">
-                                    <li contenteditable="true">Efficiently manages large volumes of match records by directly importing CSV datasets into Pandas DataFrames.</li>
-                                    <li contenteditable="true">It saves user time by automating statistical computations like player batting strike rates and bowling economy rates using vectorized mathematical operations.</li>
-                                    <li contenteditable="true">The system is highly useful as it visually compares team and player performances using Matplotlib charts (bar graphs, line plots).</li>
-                                    <li contenteditable="true">It saves analytical resources and administrative expenses by eliminating manual scorecard paperwork.</li>
-                                    <li contenteditable="true">This system is effective for data-driven tactical decisions, utilizing core data handling concepts from the Informatics Practices curriculum.</li>
-                                </ol>
-                            </div>
-
-                            <!-- Disadvantages -->
-                            <div>
-                                <h3 contenteditable="true" class="serif-title text-xs font-bold text-rose-900 uppercase tracking-wider mb-1.5 border-b border-rose-200 pb-0.5">
-                                    DISADVANTAGES
-                                </h3>
-                                <ol class="list-decimal pl-5 space-y-1.5 text-[12.5px] leading-relaxed text-justify">
-                                    <li contenteditable="true">The data visualizations depend entirely on the integrity of underlying CSV files; manual data entry errors can distort DataFrame calculations.</li>
-                                    <li contenteditable="true">It requires manual offline updates to the dataset, as it operates locally without live web scraping or API feeds for ongoing live matches.</li>
-                                </ol>
-                            </div>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 9
-                        </div>
-                    </section>
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 10: SOURCE CODE PART 1 (ACTUAL CSV DATASETS) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-10">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 flex justify-between items-center relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                SOURCE CODE & CSV DATASETS
-                            </h2>
-                            <span class="code-font text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300">Part 1/3</span>
-                        </div>
-
-                        <div class="space-y-3.5 my-auto relative z-10 text-[11px]">
-                            <!-- Table 1: player_details.csv (From your actual output screen 1 & 3) -->
-                            <div>
-                                <p contenteditable="true" class="serif-formal font-bold text-slate-800 mb-0.5">Required CSV file 1: <code>player_details.csv</code></p>
-                                <div class="border border-slate-700 overflow-hidden rounded">
-                                    <table class="w-full text-left code-font text-[9.5px]">
-                                        <thead class="bg-slate-200 text-slate-900 border-b border-slate-700">
-                                            <tr>
-                                                <th class="p-1 border-r border-slate-300">Player_ID</th>
-                                                <th class="p-1 border-r border-slate-300">Player_Name</th>
-                                                <th class="p-1">Role</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="divide-y divide-slate-200 bg-white">
-                                            <tr><td class="p-1 border-r">1</td><td class="p-1 border-r font-medium">Rohit Sharma</td><td class="p-1">Batsman</td></tr>
-                                            <tr><td class="p-1 border-r">2</td><td class="p-1 border-r font-medium">Virat Kohli</td><td class="p-1">Batsman</td></tr>
-                                            <tr><td class="p-1 border-r">3</td><td class="p-1 border-r font-medium">Suryakumar Yadav</td><td class="p-1">Batsman</td></tr>
-                                            <tr><td class="p-1 border-r">4</td><td class="p-1 border-r font-medium">Hardik Pandya</td><td class="p-1">All-Rounder</td></tr>
-                                            <tr><td class="p-1 border-r">5</td><td class="p-1 border-r font-medium">Ravindra Jadeja</td><td class="p-1">All-Rounder</td></tr>
-                                            <tr><td class="p-1 border-r">6</td><td class="p-1 border-r font-medium">Jasprit Bumrah</td><td class="p-1">Bowler</td></tr>
-                                            <tr><td class="p-1 border-r">7</td><td class="p-1 border-r font-medium">Mohammed Shami</td><td class="p-1">Bowler</td></tr>
-                                            <tr><td class="p-1 border-r">8</td><td class="p-1 border-r font-medium">Kuldeep Yadav</td><td class="p-1">Bowler</td></tr>
-                                            <tr><td class="p-1 border-r bg-emerald-50">9</td><td class="p-1 border-r font-medium bg-emerald-50 text-emerald-900">MS Dhoni (Appended)</td><td class="p-1 bg-emerald-50">Batsman</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <!-- Table 2: match_summary_details.csv (From output screen 2) -->
-                            <div>
-                                <p contenteditable="true" class="serif-formal font-bold text-slate-800 mb-0.5">Required CSV file 2: <code>match_summary_details.csv</code></p>
-                                <div class="border border-slate-700 overflow-hidden rounded">
-                                    <table class="w-full text-left code-font text-[9px]">
-                                        <thead class="bg-slate-200 text-slate-900 border-b border-slate-700">
-                                            <tr>
-                                                <th class="p-1 border-r border-slate-300">Match_ID</th>
-                                                <th class="p-1 border-r border-slate-300">Team_1</th>
-                                                <th class="p-1 border-r border-slate-300">Team_2</th>
-                                                <th class="p-1 border-r border-slate-300">Venue</th>
-                                                <th class="p-1 border-r border-slate-300">Date</th>
-                                                <th class="p-1 border-r border-slate-300">Toss_Winner</th>
-                                                <th class="p-1">Match_Winner</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="divide-y divide-slate-200 bg-white">
-                                            <tr><td class="p-1 border-r">101</td><td class="p-1 border-r">India</td><td class="p-1 border-r">Australia</td><td class="p-1 border-r">Ahmedabad</td><td class="p-1 border-r">12-10-2023</td><td class="p-1 border-r">India</td><td class="p-1 font-bold">India</td></tr>
-                                            <tr><td class="p-1 border-r">102</td><td class="p-1 border-r">India</td><td class="p-1 border-r">England</td><td class="p-1 border-r">Mumbai</td><td class="p-1 border-r">19-10-2023</td><td class="p-1 border-r">England</td><td class="p-1 font-bold">India</td></tr>
-                                            <tr><td class="p-1 border-r">103</td><td class="p-1 border-r">India</td><td class="p-1 border-r">Pakistan</td><td class="p-1 border-r">Kolkata</td><td class="p-1 border-r">23-10-2023</td><td class="p-1 border-r">India</td><td class="p-1 font-bold">India</td></tr>
-                                            <tr><td class="p-1 border-r">104</td><td class="p-1 border-r">India</td><td class="p-1 border-r">South Africa</td><td class="p-1 border-r">Delhi</td><td class="p-1 border-r">29-10-2023</td><td class="p-1 border-r">South Africa</td><td class="p-1 font-bold">India</td></tr>
-                                            <tr><td class="p-1 border-r">105</td><td class="p-1 border-r">India</td><td class="p-1 border-r">New Zealand</td><td class="p-1 border-r">Chennai</td><td class="p-1 border-r">05-11-2023</td><td class="p-1 border-r">India</td><td class="p-1 font-bold">India</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <!-- Table 3: performance_stats_details.csv (From output screens 2 & 4) -->
-                            <div>
-                                <p contenteditable="true" class="serif-formal font-bold text-slate-800 mb-0.5">Required CSV file 3: <code>performance_stats_details.csv</code></p>
-                                <div class="border border-slate-700 overflow-hidden rounded">
-                                    <table class="w-full text-left code-font text-[9px]">
-                                        <thead class="bg-slate-200 text-slate-900 border-b border-slate-700">
-                                            <tr>
-                                                <th class="p-1 border-r border-slate-300">Match_ID</th>
-                                                <th class="p-1 border-r border-slate-300">Player_Name</th>
-                                                <th class="p-1 border-r border-slate-300">Runs_Scored</th>
-                                                <th class="p-1 border-r border-slate-300">Balls_Faced</th>
-                                                <th class="p-1 border-r border-slate-300">Strike_Rate</th>
-                                                <th class="p-1 border-r border-slate-300">Wickets_Taken</th>
-                                                <th class="p-1">Economy_Rate</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="divide-y divide-slate-200 bg-white">
-                                            <tr><td class="p-1 border-r">101</td><td class="p-1 border-r font-medium">Virat Kohli</td><td class="p-1 border-r">85</td><td class="p-1 border-r">116</td><td class="p-1 border-r">73.28</td><td class="p-1 border-r">0</td><td class="p-1">0.0</td></tr>
-                                            <tr><td class="p-1 border-r">102</td><td class="p-1 border-r font-medium">Rohit Sharma</td><td class="p-1 border-r">131</td><td class="p-1 border-r">84</td><td class="p-1 border-r">155.95</td><td class="p-1 border-r">0</td><td class="p-1">0.0</td></tr>
-                                            <tr><td class="p-1 border-r">103</td><td class="p-1 border-r font-medium">Hardik Pandya</td><td class="p-1 border-r">28</td><td class="p-1 border-r">18</td><td class="p-1 border-r">155.56</td><td class="p-1 border-r font-bold text-amber-900">2</td><td class="p-1">5.5</td></tr>
-                                            <tr><td class="p-1 border-r">104</td><td class="p-1 border-r font-medium">Jasprit Bumrah</td><td class="p-1 border-r">2</td><td class="p-1 border-r">5</td><td class="p-1 border-r">40.00</td><td class="p-1 border-r font-bold text-amber-900">4</td><td class="p-1">3.2</td></tr>
-                                            <tr><td class="p-1 border-r">105</td><td class="p-1 border-r font-medium">Ravindra Jadeja</td><td class="p-1 border-r">35</td><td class="p-1 border-r">22</td><td class="p-1 border-r">159.09</td><td class="p-1 border-r font-bold text-amber-900">3</td><td class="p-1">4.1</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 10
-                        </div>
-                    </section>
-
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 11: SOURCE CODE PART 2 (MAIN PYTHON PROGRAM) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-11">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 flex justify-between items-center relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                SOURCE CODE IN PYTHON
-                            </h2>
-                            <span class="code-font text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300">Part 2/3</span>
-                        </div>
-
-                        <div class="my-auto relative z-10">
-                            <div class="bg-slate-950 text-emerald-400 p-3 rounded border border-slate-800 shadow-inner code-font text-[8.5px] leading-tight overflow-hidden">
-<pre><code># ==========================================================
-# CRICKET ANALYZER - MAIN INTERACTIVE SYSTEM (CBSE IP)
-# ==========================================================
-import pandas as pd
-import matplotlib.pyplot as plt
-
-print("=" * 55)
-print("             CRICKET ANALYZER SYSTEM")
-print("=" * 55)
-
-while True:
-    print("\n" + "=" * 35)
-    print("             MAIN MENU")
-    print("=" * 35)
-    print("1. Show Player Details")
-    print("2. Show Match Summary Details")
-    print("3. Show Performance Stats Details")
-    print("4. Add New Player Record")
-    print("5. Compute Batting Strike Rate & Add Performance")
-    print("6. Display Complete Performance Record")
-    print("7. Generate Player Match Summary Report & Exit")
-    print("=" * 35)
-    
-    choice = int(input("Enter your Choice (1-7): "))
-    
-    if choice == 1:
-        df_p = pd.read_csv("player_details.csv", index_col="Player_ID")
-        print("\n--- Registered Players List ---")
-        print(df_p)
-        
-    elif choice == 2:
-        df_m = pd.read_csv("match_summary_details.csv", index_col="Match_ID")
-        print("\n--- Match Summary Records ---")
-        print(df_m)
-        
-    elif choice == 3:
-        df_pf = pd.read_csv("performance_stats_details.csv", index_col="Match_ID")
-        print("\n--- Existing Match Performance Statistics ---")
-        print(df_pf)
-        
-    elif choice == 4:
-        p_id = int(input("Enter Player ID: "))
-        p_name = input("Enter Player Name: ")
-        role = input("Enter Player Role (Batsman/Bowler/All-Rounder/Wicketkeeper): ")
-        df_p = pd.read_csv("player_details.csv", index_col="Player_ID")
-        df_p.loc[p_id] = [p_name, role]
-        df_p.to_csv("player_details.csv")
-        print("\nPlayer record added successfully!")
-        print(df_p)
-        
-    elif choice == 5:
-        m_id = int(input("Enter Match ID: "))
-        p_name = input("Enter Player Name: ")
-        runs = float(input("Enter Runs Scored: "))
-        balls = float(input("Enter Balls Faced: "))
-        wkts = int(input("Enter Wickets Taken: "))
-        econ = float(input("Enter Economy Rate (0.0 if not bowled): "))
-        sr = round((runs / balls) * 100, 2)
-        print(f"\nCalculated Strike Rate: {sr}")
-        print("Performance entry updated in memory!")
-        
-    elif choice == 6:
-        df_pf = pd.read_csv("performance_stats_details.csv", index_col="Match_ID")
-        print("\n--- Updated Performance Statistics Table ---")
-        print(df_pf)
-        
-    elif choice == 7:
-        print("\nThank you for using Cricket Analyzer System!")
-        break</code></pre>
-                            </div>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 11
-                        </div>
-                    </section>
-
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 12: SOURCE CODE PART 3 (MATPLOTLIB MODULES) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-12">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 flex justify-between items-center relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                SOURCE CODE & MATPLOTLIB MODULES
-                            </h2>
-                            <span class="code-font text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300">Part 3/3</span>
-                        </div>
-
-                        <div class="my-auto relative z-10 space-y-2.5">
-                            <div class="bg-slate-950 text-slate-100 p-2.5 rounded border border-slate-800 code-font text-[8.5px] leading-tight">
-                                <p class="text-amber-400 font-bold mb-0.5"># Code Snippet 2: Line Chart for Player Runs Analysis</p>
-<pre><code>import pandas as pd
-import matplotlib.pyplot as plt
-
-df = pd.read_csv("performance_stats_details.csv")
-players = df["Player_Name"]
-runs = df["Runs_Scored"]
-
-plt.figure(figsize=(8, 5))
-plt.plot(players, runs, color="blue", linewidth=2.5, linestyle="--",
-         marker="*", markersize=8, markeredgecolor="red")
-plt.title("Player Runs in Recent Matches", fontsize=12)
-plt.xlabel("Player Name", fontsize=10)
-plt.ylabel("Runs Scored", fontsize=10)
-plt.grid(True, linestyle=":", alpha=0.6)
-plt.tight_layout()
-plt.show()</code></pre>
-                            </div>
-
-                            <div class="bg-slate-950 text-slate-100 p-2.5 rounded border border-slate-800 code-font text-[8.5px] leading-tight">
-                                <p class="text-amber-400 font-bold mb-0.5"># Code Snippet 3 & 4: Strike Rate & Bowling Wickets Bar Charts</p>
-<pre><code># Strike Rate Bar Chart (Code Snippet 3)
-plt.figure(figsize=(9, 5))
-plt.bar(df["Player_Name"], df["Strike_Rate"], color="teal", edgecolor="black", width=0.5)
-plt.title("Batting Strike Rate by Player", fontsize=12)
-plt.xlabel("Player Name", fontsize=10)
-plt.ylabel("Strike Rate", fontsize=10)
-plt.xticks(rotation=15)
-plt.tight_layout()
-plt.show()
-
-# Merged DataFrame & Bowling Analysis (Code Snippet 4)
-df_perf = pd.read_csv("performance_stats_details.csv")
-df_matches = pd.read_csv("match_summary_details.csv")
-df_merged = pd.merge(df_perf, df_matches, on="Match_ID")
-bowlers = df_merged[df_merged["Wickets_Taken"] > 0]
-
-plt.figure(figsize=(8, 5))
-plt.bar(bowlers["Venue"] + " (" + bowlers["Player_Name"] + ")",
-        bowlers["Wickets_Taken"], color="darkorange", edgecolor="black", width=0.4)
-plt.title("Wickets Taken by Match Venue", fontsize=12)
-plt.xlabel("Venue & Player", fontsize=10)
-plt.ylabel("Wickets Taken", fontsize=10)
-plt.xticks(rotation=15)
-plt.tight_layout()
-plt.show()</code></pre>
-                            </div>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 12
-                        </div>
-                    </section>
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 13: OUTPUT SCREENS (PARTS 1 & 2) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-13">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 flex justify-between items-center relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                OUTPUT SCREENS (PARTS 1 & 2)
-                            </h2>
-                            <span class="code-font text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300">IDLE Shell 3.14.6</span>
-                        </div>
-
-                        <div class="my-auto relative z-10 space-y-3">
-                            <!-- Output Screenshot Slot 1 (Menu & Player Details) -->
-                            <div class="border border-slate-300 p-2 rounded bg-white shadow-sm">
-                                <div class="flex justify-between items-center mb-1">
-                                    <h4 contenteditable="true" class="serif-formal font-bold text-xs text-slate-900">Output 1: Main Menu & Registered Players (Choice 1)</h4>
-                                    <label class="text-[9.5px] text-sky-700 font-semibold cursor-pointer no-print hover:underline">
-                                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Screenshot 1
-                                        <input type="file" accept="image/*" class="hidden" onchange="loadStaticSlotImage(event, 'img-slot-out1')">
-                                    </label>
-                                </div>
-                                <div class="w-full bg-slate-950 text-blue-300 font-mono text-[8px] p-2.5 rounded overflow-hidden leading-tight border border-slate-800">
-                                    <img id="img-slot-out1" class="w-full h-auto hidden object-contain mb-1 rounded" alt="Screenshot 1">
-                                    <p class="text-slate-400">=== RESTART: C:/Users/cricket_analyzer.py ===</p>
-                                    <p class="text-blue-400 font-bold">*****************************************</p>
-                                    <p class="text-blue-400 font-bold">|       CRICKET ANALYZER SYSTEM</p>
-                                    <p class="text-blue-400 font-bold">*****************************************</p>
-                                    <p class="text-white">Enter your Choice (1-7): 1</p>
-                                    <p class="text-emerald-300">--- Registered Players List ---</p>
-                                    <p class="text-slate-200">Player_ID | Player_Name       | Role</p>
-                                    <p class="text-slate-200">1         | Rohit Sharma      | Batsman</p>
-                                    <p class="text-slate-200">2         | Virat Kohli       | Batsman</p>
-                                    <p class="text-slate-200">3         | Suryakumar Yadav  | Batsman</p>
-                                    <p class="text-slate-200">4         | Hardik Pandya     | All-Rounder</p>
-                                    <p class="text-slate-200">5         | Ravindra Jadeja   | All-Rounder</p>
-                                    <p class="text-slate-200">6         | Jasprit Bumrah    | Bowler</p>
-                                </div>
-                            </div>
-
-                            <!-- Output Screenshot Slot 2 (Match Summary & Stats) -->
-                            <div class="border border-slate-300 p-2 rounded bg-white shadow-sm">
-                                <div class="flex justify-between items-center mb-1">
-                                    <h4 contenteditable="true" class="serif-formal font-bold text-xs text-slate-900">Output 2: Match Summary Records & Stats (Choices 2 & 3)</h4>
-                                    <label class="text-[9.5px] text-sky-700 font-semibold cursor-pointer no-print hover:underline">
-                                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Screenshot 2
-                                        <input type="file" accept="image/*" class="hidden" onchange="loadStaticSlotImage(event, 'img-slot-out2')">
-                                    </label>
-                                </div>
-                                <div class="w-full bg-slate-950 text-blue-300 font-mono text-[8px] p-2.5 rounded overflow-hidden leading-tight border border-slate-800">
-                                    <img id="img-slot-out2" class="w-full h-auto hidden object-contain mb-1 rounded" alt="Screenshot 2">
-                                    <p class="text-white">Enter your Choice (1-7): 2</p>
-                                    <p class="text-emerald-300">--- Match Summary Records ---</p>
-                                    <p class="text-slate-200">Match_ID | Team_1 | Team_2 | Venue     | Date       | Match_Winner</p>
-                                    <p class="text-slate-200">101      | India  | Aus    | Ahmedabad | 12-10-2023 | India</p>
-                                    <p class="text-slate-200">102      | India  | Eng    | Mumbai    | 19-10-2023 | India</p>
-                                    <p class="text-white mt-1">Enter your Choice (1-7): 3</p>
-                                    <p class="text-emerald-300">--- Existing Match Performance Statistics ---</p>
-                                    <p class="text-slate-200">Match_ID | Player_Name    | Runs_Scored | Wickets_Taken | Economy</p>
-                                    <p class="text-slate-200">101      | Virat Kohli    | 85          | 0             | 0.0</p>
-                                    <p class="text-slate-200">102      | Rohit Sharma   | 131         | 0             | 0.0</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 13
-                        </div>
-                    </section>
-
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 14: OUTPUT SCREENS (PARTS 3 & 4) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-14">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 flex justify-between items-center relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                OUTPUT SCREENS (PARTS 3 & 4)
-                            </h2>
-                            <span class="code-font text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-300">IDLE Shell 3.14.6</span>
-                        </div>
-
-                        <div class="my-auto relative z-10 space-y-3">
-                            <!-- Output Screenshot Slot 3 (Add MS Dhoni) -->
-                            <div class="border border-slate-300 p-2 rounded bg-white shadow-sm">
-                                <div class="flex justify-between items-center mb-1">
-                                    <h4 contenteditable="true" class="serif-formal font-bold text-xs text-slate-900">Output 3: Add New Player (MS Dhoni - Choice 4)</h4>
-                                    <label class="text-[9.5px] text-sky-700 font-semibold cursor-pointer no-print hover:underline">
-                                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Screenshot 3
-                                        <input type="file" accept="image/*" class="hidden" onchange="loadStaticSlotImage(event, 'img-slot-out3')">
-                                    </label>
-                                </div>
-                                <div class="w-full bg-slate-950 text-blue-300 font-mono text-[8px] p-2.5 rounded overflow-hidden leading-tight border border-slate-800">
-                                    <img id="img-slot-out3" class="w-full h-auto hidden object-contain mb-1 rounded" alt="Screenshot 3">
-                                    <p class="text-white">Enter your Choice (1-7): 4</p>
-                                    <p class="text-amber-300">--- Enter New Player Details ---</p>
-                                    <p class="text-slate-200">Enter Player ID: 9</p>
-                                    <p class="text-slate-200">Enter Player Name: MS Dhoni</p>
-                                    <p class="text-slate-200">Enter Player Role: Batsman</p>
-                                    <p class="text-emerald-400 font-bold">Player record added successfully!</p>
-                                    <p class="text-slate-200">[9] MS Dhoni | Batsman</p>
-                                </div>
-                            </div>
-
-                            <!-- Output Screenshot Slot 4 (Strike Rate Calculation & Table) -->
-                            <div class="border border-slate-300 p-2 rounded bg-white shadow-sm">
-                                <div class="flex justify-between items-center mb-1">
-                                    <h4 contenteditable="true" class="serif-formal font-bold text-xs text-slate-900">Output 4: Compute Strike Rate & Display Records (Choices 5 & 6)</h4>
-                                    <label class="text-[9.5px] text-sky-700 font-semibold cursor-pointer no-print hover:underline">
-                                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Screenshot 4
-                                        <input type="file" accept="image/*" class="hidden" onchange="loadStaticSlotImage(event, 'img-slot-out4')">
-                                    </label>
-                                </div>
-                                <div class="w-full bg-slate-950 text-blue-300 font-mono text-[8px] p-2.5 rounded overflow-hidden leading-tight border border-slate-800">
-                                    <img id="img-slot-out4" class="w-full h-auto hidden object-contain mb-1 rounded" alt="Screenshot 4">
-                                    <p class="text-white">Enter your Choice (1-7): 5</p>
-                                    <p class="text-amber-300">--- Calculate & Add New Match Performance ---</p>
-                                    <p class="text-slate-200">Enter Match ID: 103 | Player: Rohit Sharma | Runs: 131 | Balls: 23</p>
-                                    <p class="text-emerald-400 font-bold">Calculated Strike Rate: 569.57</p>
-                                    <p class="text-emerald-300">Performance entry updated in memory!</p>
-                                    <p class="text-white mt-1">Enter your Choice (1-7): 6</p>
-                                    <p class="text-slate-200">--- Updated Performance Statistics Table ---</p>
-                                    <p class="text-slate-300">[5 rows x 6 columns updated]</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 14
-                        </div>
-                    </section>
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 15: MATPLOTLIB STATISTICAL CHARTS (FIGURES 1, 2, 3) -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-15">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1.5 border-b-2 border-slate-900 relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-lg font-black text-slate-900 uppercase">
-                                MATPLOTLIB STATISTICAL CHARTS
-                            </h2>
-                        </div>
-
-                        <div class="my-auto relative z-10 space-y-2.5">
-                            <!-- Figure 1: Exact Line Plot Vector (--* Blue Line, Red Star) -->
-                            <div class="border border-slate-300 p-1.5 rounded bg-white shadow-sm">
-                                <div class="flex justify-between items-center mb-0.5">
-                                    <h4 contenteditable="true" class="serif-formal font-bold text-[10.5px] text-slate-900">Figure 1: Player Runs in Recent Matches (Line Plot --*)</h4>
-                                    <label class="text-[9px] text-blue-700 font-medium cursor-pointer no-print hover:underline">
-                                        <i class="fa-solid fa-cloud-arrow-up"></i> Custom Upload
-                                        <input type="file" accept="image/*" class="hidden" onchange="loadStaticSlotImage(event, 'img-slot-fig1', 'svg-fig1')">
-                                    </label>
-                                </div>
-                                <div class="w-full bg-white flex justify-center items-center">
-                                    <img id="img-slot-fig1" class="hidden w-full h-auto object-contain rounded max-h-[85px]" alt="Figure 1">
-                                    <svg id="svg-fig1" viewBox="0 0 540 100" class="w-full h-auto max-h-[85px]">
-                                        <!-- Grid Lines -->
-                                        <line x1="55" y1="15" x2="520" y2="15" stroke="#e2e8f0" stroke-dasharray="2,2"/>
-                                        <line x1="55" y1="38" x2="520" y2="38" stroke="#e2e8f0" stroke-dasharray="2,2"/>
-                                        <line x1="55" y1="60" x2="520" y2="60" stroke="#e2e8f0" stroke-dasharray="2,2"/>
-                                        <line x1="55" y1="80" x2="520" y2="80" stroke="#94a3b8" stroke-width="1"/>
-                                        <!-- Axes -->
-                                        <line x1="55" y1="10" x2="55" y2="80" stroke="#94a3b8" stroke-width="1"/>
-                                        <text x="30" y="18" font-size="7.5" fill="#64748b">120</text>
-                                        <text x="35" y="41" font-size="7.5" fill="#64748b">80</text>
-                                        <text x="35" y="63" font-size="7.5" fill="#64748b">40</text>
-                                        <text x="40" y="83" font-size="7.5" fill="#64748b">0</text>
-                                        <!-- Blue Dashed Line: Virat: 85 (y=35), Rohit: 131 (y=12), Hardik: 28 (y=66), Bumrah: 2 (y=79), Jadeja: 35 (y=62) -->
-                                        <polyline fill="none" stroke="blue" stroke-width="2" stroke-dasharray="5,3" points="95,35 190,12 285,66 380,79 475,62"/>
-                                        <!-- Red Stars -->
-                                        <g fill="red" stroke="red">
-                                            <polygon points="95,30 96.5,34 100,34.5 97.5,37 98,40.5 95,38.5 92,40.5 92.5,37 90,34.5 93.5,34"/>
-                                            <polygon points="190,7 191.5,11 195,11.5 192.5,14 193,17.5 190,15.5 187,17.5 187.5,14 185,11.5 188.5,11"/>
-                                            <polygon points="285,61 286.5,65 290,65.5 287.5,68 288,71.5 285,69.5 282,71.5 282.5,68 280,65.5 283.5,65"/>
-                                            <polygon points="380,74 381.5,78 385,78.5 382.5,81 383,84.5 380,82.5 377,84.5 377.5,81 375,78.5 378.5,78"/>
-                                            <polygon points="475,57 476.5,61 480,61.5 477.5,64 478,67.5 475,65.5 472,67.5 472.5,64 470,61.5 473.5,61"/>
-                                        </g>
-                                        <text x="75" y="92" font-size="7.5" fill="#1e293b" font-weight="bold">Virat Kohli</text>
-                                        <text x="170" y="92" font-size="7.5" fill="#1e293b" font-weight="bold">Rohit Sharma</text>
-                                        <text x="260" y="92" font-size="7.5" fill="#1e293b" font-weight="bold">Hardik Pandya</text>
-                                        <text x="355" y="92" font-size="7.5" fill="#1e293b" font-weight="bold">Jasprit Bumrah</text>
-                                        <text x="445" y="92" font-size="7.5" fill="#1e293b" font-weight="bold">Ravindra Jadeja</text>
-                                    </svg>
-                                </div>
-                            </div>
-
-                            <!-- Figure 2: Batting Strike Rate Teal Bar Chart -->
-                            <div class="border border-slate-300 p-1.5 rounded bg-white shadow-sm">
-                                <div class="flex justify-between items-center mb-0.5">
-                                    <h4 contenteditable="true" class="serif-formal font-bold text-[10.5px] text-slate-900">Figure 2: Batting Strike Rate by Player (Teal Bars)</h4>
-                                    <label class="text-[9px] text-teal-700 font-medium cursor-pointer no-print hover:underline">
-                                        <i class="fa-solid fa-cloud-arrow-up"></i> Custom Upload
-                                        <input type="file" accept="image/*" class="hidden" onchange="loadStaticSlotImage(event, 'img-slot-fig2', 'svg-fig2')">
-                                    </label>
-                                </div>
-                                <div class="w-full bg-white flex justify-center items-center">
-                                    <img id="img-slot-fig2" class="hidden w-full h-auto object-contain rounded max-h-[85px]" alt="Figure 2">
-                                    <svg id="svg-fig2" viewBox="0 0 540 95" class="w-full h-auto max-h-[85px]">
-                                        <line x1="55" y1="75" x2="520" y2="75" stroke="#94a3b8" stroke-width="1"/>
-                                        <line x1="55" y1="10" x2="55" y2="75" stroke="#94a3b8" stroke-width="1"/>
-                                        <text x="30" y="16" font-size="7.5" fill="#64748b">160</text>
-                                        <text x="35" y="44" font-size="7.5" fill="#64748b">80</text>
-                                        <text x="40" y="77" font-size="7.5" fill="#64748b">0</text>
-                                        <!-- Bars (Teal with black border) -->
-                                        <rect x="75" y="46" width="38" height="29" fill="#008080" stroke="#000" stroke-width="0.8"/>
-                                        <rect x="170" y="15" width="38" height="60" fill="#008080" stroke="#000" stroke-width="0.8"/>
-                                        <rect x="265" y="15" width="38" height="60" fill="#008080" stroke="#000" stroke-width="0.8"/>
-                                        <rect x="360" y="60" width="38" height="15" fill="#008080" stroke="#000" stroke-width="0.8"/>
-                                        <rect x="455" y="13" width="38" height="62" fill="#008080" stroke="#000" stroke-width="0.8"/>
-                                        <text x="75" y="87" font-size="7" fill="#1e293b" font-weight="bold">Virat (73.2)</text>
-                                        <text x="170" y="87" font-size="7" fill="#1e293b" font-weight="bold">Rohit (156)</text>
-                                        <text x="265" y="87" font-size="7" fill="#1e293b" font-weight="bold">Hardik (155)</text>
-                                        <text x="360" y="87" font-size="7" fill="#1e293b" font-weight="bold">Bumrah (40)</text>
-                                        <text x="455" y="87" font-size="7" fill="#1e293b" font-weight="bold">Jadeja (159)</text>
-                                    </svg>
-                                </div>
-                            </div>
-
-                            <!-- Figure 3: Wickets Taken by Match Venue Orange Bar Chart -->
-                            <div class="border border-slate-300 p-1.5 rounded bg-white shadow-sm">
-                                <div class="flex justify-between items-center mb-0.5">
-                                    <h4 contenteditable="true" class="serif-formal font-bold text-[10.5px] text-slate-900">Figure 3: Wickets Taken by Match Venue (Orange Bars)</h4>
-                                    <label class="text-[9px] text-orange-700 font-medium cursor-pointer no-print hover:underline">
-                                        <i class="fa-solid fa-cloud-arrow-up"></i> Custom Upload
-                                        <input type="file" accept="image/*" class="hidden" onchange="loadStaticSlotImage(event, 'img-slot-fig3', 'svg-fig3')">
-                                    </label>
-                                </div>
-                                <div class="w-full bg-white flex justify-center items-center">
-                                    <img id="img-slot-fig3" class="hidden w-full h-auto object-contain rounded max-h-[85px]" alt="Figure 3">
-                                    <svg id="svg-fig3" viewBox="0 0 540 90" class="w-full h-auto max-h-[85px]">
-                                        <line x1="55" y1="70" x2="520" y2="70" stroke="#94a3b8" stroke-width="1"/>
-                                        <line x1="55" y1="10" x2="55" y2="70" stroke="#94a3b8" stroke-width="1"/>
-                                        <text x="40" y="15" font-size="7.5" fill="#64748b">4</text>
-                                        <text x="40" y="42" font-size="7.5" fill="#64748b">2</text>
-                                        <text x="40" y="72" font-size="7.5" fill="#64748b">0</text>
-                                        <!-- Orange Bars: Kolkata: 2, Delhi: 4, Chennai: 3 -->
-                                        <rect x="110" y="40" width="55" height="30" fill="#ff8c00" stroke="#000" stroke-width="0.8"/>
-                                        <rect x="250" y="10" width="55" height="60" fill="#ff8c00" stroke="#000" stroke-width="0.8"/>
-                                        <rect x="390" y="25" width="55" height="45" fill="#ff8c00" stroke="#000" stroke-width="0.8"/>
-                                        <text x="95" y="82" font-size="7.5" fill="#1e293b" font-weight="bold">Kolkata (Hardik)</text>
-                                        <text x="240" y="82" font-size="7.5" fill="#1e293b" font-weight="bold">Delhi (Bumrah)</text>
-                                        <text x="380" y="82" font-size="7.5" fill="#1e293b" font-weight="bold">Chennai (Jadeja)</text>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div contenteditable="true" class="relative z-10 text-right text-[11px] serif-formal text-slate-500 pr-2 pb-1">
-                            Page 15
-                        </div>
-                    </section>
-
-                    <!-- ========================================================= -->
-                    <!-- PAGE 16: LIMITATIONS, FUTURE ENHANCEMENTS & BIBLIOGRAPHY -->
-                    <!-- ========================================================= -->
-                    <section class="a4-page" id="page-16">
-                        <div class="academic-border"></div>
-
-                        <div class="pb-1 border-b-2 border-slate-900 relative z-10">
-                            <h2 contenteditable="true" class="serif-title text-base font-black text-slate-900 uppercase">
-                                LIMITATIONS, FUTURE SCOPE & BIBLIOGRAPHY
-                            </h2>
-                        </div>
-
-                        <div class="serif-formal text-[12px] text-slate-900 space-y-3.5 my-auto px-2 relative z-10">
-                            <!-- Limitations -->
-                            <div>
-                                <h3 contenteditable="true" class="serif-title text-[11px] font-bold text-rose-900 uppercase tracking-wider mb-1 border-b border-rose-200 pb-0.5">
-                                    LIMITATION OF PROJECT
-                                </h3>
-                                <ul class="list-disc pl-4 space-y-1 text-[11px] leading-snug text-justify">
-                                    <li contenteditable="true">The system processes offline CSV files and lacks real-time live match scorecard feeds.</li>
-                                    <li contenteditable="true">It is currently a console-based application lacking an interactive Graphical User Interface (GUI).</li>
-                                    <li contenteditable="true">Invalid manual data inputs in the CSV files can lead to DataFrame calculation errors during runtime.</li>
-                                    <li contenteditable="true">If the program terminates abruptly before saving DataFrames back to CSV, unsaved match records are lost.</li>
-                                </ul>
-                            </div>
-
-                            <!-- Future Enhancements -->
-                            <div>
-                                <h3 contenteditable="true" class="serif-title text-[11px] font-bold text-emerald-900 uppercase tracking-wider mb-1 border-b border-emerald-200 pb-0.5">
-                                    FUTURE ENHANCEMENT OF PROJECT
-                                </h3>
-                                <ul class="list-disc pl-4 space-y-1 text-[11px] leading-snug text-justify">
-                                    <li contenteditable="true">Integration with a centralized MySQL database using Python-MySQL connectivity (<code>mysql.connector</code>).</li>
-                                    <li contenteditable="true">Implementation of a graphical front-end interface (GUI) or web dashboard using Tkinter or Streamlit.</li>
-                                    <li contenteditable="true">Advanced data visualization for strike rates, boundary distributions, and ball-by-ball performance trends.</li>
-                                </ul>
-                            </div>
-
-                            <!-- Bibliography -->
-                            <div>
-                                <h3 contenteditable="true" class="serif-title text-[11px] font-bold text-slate-900 uppercase tracking-wider mb-1 border-b border-slate-300 pb-0.5">
-                                    BIBLIOGRAPHY
-                                </h3>
-                                <ul class="list-disc pl-4 space-y-1 text-[10.5px]">
-                                    <li contenteditable="true"><strong>Informatics Practices with Python (Class XII)</strong> – Sumita Arora, Dhanpat Rai &amp; Co.</li>
-                                    <li contenteditable="true"><strong>NCERT Informatics Practices Textbook</strong> for Class XII (CBSE Curriculum)</li>
-                                    <li contenteditable="true"><strong>Official Python Documentation:</strong> <span class="text-blue-700 font-mono text-[9.5px]">https://docs.python.org/3/</span></li>
-                                    <li contenteditable="true"><strong>Pandas &amp; Matplotlib Documentation:</strong> <span class="text-blue-700 font-mono text-[9.5px]">https://pandas.pydata.org/</span></li>
-                                    <li contenteditable="true"><strong>Cricket Analytics References:</strong> <span class="text-blue-700 font-mono text-[9.5px]">https://www.espncricinfo.com/</span></li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- Footer Badge -->
-                        <div contenteditable="true" class="relative z-10 text-center pb-2 text-[9.5px] serif-title text-slate-500 border-t border-slate-300 pt-1.5">
-                            BHAGWATI INTERNATIONAL PUBLIC SCHOOL, PATAN &bull; SESSION <span id="doc-session-bib">2026-27</span> &bull; PAGE 16
-                        </div>
-                    </section>
-
-                </div>
-            </div>
-
-        </main>
     </div>
 
     <script>
-        let currentDocumentZoom = 1.0;
-        let isEditModeActive = true;
-        let activeFloatingImageElement = null;
-
-        // Toggle Drawer Panels
-        function toggleSidePanel(panelName) {
-            const panel = document.getElementById('side-panel-' + panelName);
-            if (panel) {
-                panel.classList.toggle('-translate-x-full');
+        const quizData = [
+            {
+                question: "What does CANH stand for in the context of the Harish Rana end-of-life judgment?",
+                options: [
+                    "Critical Aid for Neurological Health",
+                    "Clinically Assisted Nutrition and Hydration",
+                    "Comprehensive Advanced Nursing Home",
+                    "Coordinated Assistance for Natural Healing"
+                ],
+                answer: "Clinically Assisted Nutrition and Hydration",
+                explanation: "The Supreme Court ruled that Clinically Assisted Nutrition and Hydration (CANH) qualifies as 'medical treatment' and its withdrawal falls within passive euthanasia."
+            },
+            {
+                question: "What was the specific age limit for adopted children to receive maternity benefits that the SC struck down?",
+                options: [
+                    "Six months",
+                    "One year",
+                    "Three months",
+                    "Two years"
+                ],
+                answer: "Three months",
+                explanation: "The Supreme Court struck down Section 60(4) of the Code on Social Security, 2020, which restricted 12 weeks of paid maternity leave strictly to women adopting a child below three months of age."
+            },
+            {
+                question: "Which constitutional order currently governs SC status and its religious limitations?",
+                options: [
+                    "Religious Freedom Act, 1999",
+                    "Scheduled Castes and Tribes (Amendment) Act, 1976",
+                    "Constitution (Scheduled Castes) Order, 1950",
+                    "Social Justice and Empowerment Order, 2005"
+                ],
+                answer: "Constitution (Scheduled Castes) Order, 1950",
+                explanation: "The judgment on extinguishment of SC status upon religious conversion grounds its logic in the Constitution (Scheduled Castes) Order, 1950."
+            },
+            {
+                question: "What was the designated theme for the 2026 World Wildlife Day?",
+                options: [
+                    "Forests and Livelihoods: Sustaining People and Planet",
+                    "Recovering Key Species for Ecosystem Restoration",
+                    "Medicinal and Aromatic Plants: Conserving Health, Heritage and Livelihoods",
+                    "Partnerships for Wildlife Conservation"
+                ],
+                answer: "Medicinal and Aromatic Plants: Conserving Health, Heritage and Livelihoods",
+                explanation: "World Wildlife Day 2026 was observed with the theme: 'Medicinal and Aromatic Plants: Conserving Health, Heritage and Livelihoods'."
+            },
+            {
+                question: "Where was the UN's CMS COP15 on migratory species held?",
+                options: [
+                    "Geneva, Switzerland",
+                    "Nairobi, Kenya",
+                    "Campo Grande, Brazil",
+                    "New Delhi, India"
+                ],
+                answer: "Campo Grande, Brazil",
+                explanation: "The 15th Meeting of the Conference of the Parties (COP15) to the Convention on the Conservation of Migratory Species of Wild Animals (CMS) convened in Campo Grande, Brazil."
+            },
+            {
+                question: "Which state topped the NITI Aayog Fiscal Health Index 2026 among the Major States?",
+                options: [
+                    "Goa",
+                    "Jharkhand",
+                    "Odisha",
+                    "West Bengal"
+                ],
+                answer: "Odisha",
+                explanation: "Odisha retained its position as the top 'Achiever' among Major States in the NITI Aayog Fiscal Health Index 2026."
+            },
+            {
+                question: "What was India's exact rank in the World Happiness Report 2026?",
+                options: [
+                    "99th",
+                    "104th",
+                    "116th",
+                    "118th"
+                ],
+                answer: "116th",
+                explanation: "The UN-backed World Happiness Report 2026 ranked India 116th out of 147 countries."
+            },
+            {
+                question: "Who was appointed as the new Lieutenant Governor of Delhi in March 2026?",
+                options: [
+                    "Vinai Kumar Saxena",
+                    "R.N. Ravi",
+                    "Taranjit Singh Sandhu",
+                    "Shiv Pratap Shukla"
+                ],
+                answer: "Taranjit Singh Sandhu",
+                explanation: "Taranjit Singh Sandhu, the former Indian Ambassador to the US, was appointed as the new Lieutenant Governor of Delhi."
+            },
+            {
+                question: "Who won the 2026 Abel Prize for mathematics?",
+                options: [
+                    "Mark Carney",
+                    "Gerd Faltings",
+                    "Smiljan Radić Clarke",
+                    "Ibram X. Kendi"
+                ],
+                answer: "Gerd Faltings",
+                explanation: "Gerd Faltings (Germany) was awarded the 2026 Abel Prize for 'introducing powerful tools in arithmetic geometry'."
+            },
+            {
+                question: "Which domestic team won the 2025-26 Ranji Trophy?",
+                options: [
+                    "Karnataka",
+                    "Mumbai",
+                    "Jammu & Kashmir",
+                    "Delhi"
+                ],
+                answer: "Jammu & Kashmir",
+                explanation: "The Jammu & Kashmir cricket team achieved a historic milestone by winning their first-ever Ranji Trophy title in the 2025-26 season."
+            },
+            {
+                question: "How many central Acts did the Jan Vishwas Act 2026 amend to decriminalize offenses?",
+                options: [
+                    "23",
+                    "50",
+                    "79",
+                    "100"
+                ],
+                answer: "79",
+                explanation: "The Jan Vishwas (Amendment of Provisions) Act, 2026, amends 79 Central Acts across 23 Ministries to decriminalize minor, technical, and procedural defaults."
+            },
+            {
+                question: "What specific authority is created by the FCRA 2026 Bill to permanently seize NGO assets?",
+                options: [
+                    "Central Adoption Resource Authority (CARA)",
+                    "National Financial Reporting Authority (NFRA)",
+                    "'Designated Authority'",
+                    "Small Industries Development Bank of India (SIDBI)"
+                ],
+                answer: "'Designated Authority'",
+                explanation: "The Foreign Contribution (Regulation) Amendment Bill, 2026, mandates the 'provisional' and subsequently 'permanent vesting' of such assets into a government-appointed 'Designated Authority'."
+            },
+            {
+                question: "Which film won Best Picture at the 2026 Academy Awards?",
+                options: [
+                    "Sinners",
+                    "Hamnet",
+                    "One Battle After Another",
+                    "Weapons"
+                ],
+                answer: "One Battle After Another",
+                explanation: "One Battle After Another swept 6 awards, including Best Picture, at the 98th Academy Awards (Oscars 2026)."
+            },
+            {
+                question: "What is the new turnover limit for a 'Small Company' under the Corporate Laws Bill 2026?",
+                options: [
+                    "₹50 crore",
+                    "₹100 crore",
+                    "₹250 crore",
+                    "₹500 crore"
+                ],
+                answer: "₹250 crore",
+                explanation: "The Corporate Laws (Amendment) Bill, 2026, raises the definition threshold for a 'Small Company' to a paid-up capital of ₹10 crore and a turnover of ₹250 crore."
+            },
+            {
+                question: "Which Indian space agency conducts the START 2026 educational programme?",
+                options: [
+                    "DRDO",
+                    "NITI Aayog",
+                    "ISRO",
+                    "ICMR"
+                ],
+                answer: "ISRO",
+                explanation: "The Indian Space Research Organisation (ISRO) inaugurated the fourth edition of its Space Science and Technology Awareness Training (START) programme."
             }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let quizEnded = false;
+
+        const questionNumberElement = document.getElementById('question-number');
+        const questionTextElement = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackMessageElement = document.getElementById('feedback-message');
+        const explanationContainer = document.getElementById('explanation-container');
+        const showAnswerBtn = document.getElementById('show-answer-btn');
+        const nextQuestionBtn = document.getElementById('next-question-btn');
+        const quizContent = document.getElementById('quiz-content');
+        const quizResults = document.getElementById('quiz-results');
+        const finalScoreElement = document.getElementById('final-score');
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= quizData.length) {
+                endQuiz();
+                return;
+            }
+
+            const currentQuestion = quizData[currentQuestionIndex];
+            questionNumberElement.textContent = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+            questionTextElement.textContent = currentQuestion.question;
+            optionsContainer.innerHTML = '';
+            feedbackMessageElement.textContent = '';
+            feedbackMessageElement.className = 'feedback-message'; // Reset classes
+            explanationContainer.classList.add('hidden');
+            explanationContainer.textContent = '';
+            selectedOption = null;
+            showAnswerBtn.disabled = false;
+            nextQuestionBtn.disabled = true;
+
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.className = 'option-button';
+                button.onclick = () => selectOption(button, option);
+                optionsContainer.appendChild(button);
+            });
         }
 
-        // Toggle Universal Inline Editing
-        function toggleEditMode() {
-            isEditModeActive = !isEditModeActive;
-            const body = document.body;
-            const btnText = document.getElementById('text-edit-mode');
-            const btn = document.getElementById('btn-edit-mode');
+        function selectOption(button, option) {
+            if (selectedOption !== null) {
+                return; // Prevent changing selection after an answer is chosen
+            }
 
-            if (isEditModeActive) {
-                body.classList.add('edit-mode-active');
-                btnText.innerText = 'Text Edit: ON';
-                btn.className = 'px-3 py-1.5 bg-emerald-800 hover:bg-emerald-700 text-emerald-100 rounded-lg text-xs font-semibold transition border border-emerald-600 flex items-center space-x-1.5 shadow';
+            selectedOption = option;
+            
+            // Remove 'selected' class from all options
+            Array.from(optionsContainer.children).forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Add 'selected' class to the clicked option
+            button.classList.add('selected');
+
+            checkAnswer(option);
+        }
+
+        function checkAnswer(selectedAnswer) {
+            const currentQuestion = quizData[currentQuestionIndex];
+            const isCorrect = (selectedAnswer === currentQuestion.answer);
+
+            // Disable all options after selection
+            Array.from(optionsContainer.children).forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent === currentQuestion.answer) {
+                    btn.classList.add('correct');
+                } else if (btn.textContent === selectedAnswer && !isCorrect) {
+                    btn.classList.add('incorrect');
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+                feedbackMessageElement.textContent = "Correct! Well done!";
+                feedbackMessageElement.classList.add('correct-text');
             } else {
-                body.classList.remove('edit-mode-active');
-                btnText.innerText = 'Text Edit: OFF';
-                btn.className = 'px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold transition border border-slate-700 flex items-center space-x-1.5 shadow';
+                feedbackMessageElement.textContent = "Incorrect. Let's learn from this!";
+                feedbackMessageElement.classList.add('incorrect-text');
             }
+            
+            showExplanation();
+            nextQuestionBtn.disabled = false;
+            showAnswerBtn.disabled = true; // No need to show answer if already checked
         }
 
-        // Load Static Slot Images (Logo, Cover, Figures, Output Screens)
-        function loadStaticSlotImage(event, imgId, hideElementId) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = document.getElementById(imgId);
-                if (img) {
-                    img.src = e.target.result;
-                    img.classList.remove('hidden');
-                }
-                if (hideElementId) {
-                    const el = document.getElementById(hideElementId);
-                    if (el) el.style.display = 'none';
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function spawnFloatingImage(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const targetPage = document.getElementById('page-1'); // Default to page 1, can drag anywhere
-                const wrapper = document.createElement('div');
-                wrapper.className = 'floating-image-wrapper active-floating';
-                wrapper.style.left = '40mm';
-                wrapper.style.top = '70mm';
-                wrapper.style.width = '180px';
-                wrapper.style.height = 'auto';
-
-                // Image Element
-                const img = document.createElement('img');
-                img.src = e.target.result;
-                img.style.width = '100%';
-                img.style.height = 'auto';
-                img.style.display = 'block';
-                img.style.pointerEvents = 'none';
-                img.style.borderRadius = '0px';
-
-                // Toolbar Controls
-                const toolbar = document.createElement('div');
-                toolbar.className = 'image-controls-toolbar no-print';
-                toolbar.innerHTML = `
-                    <button type="button" title="Rotate 90°" onclick="rotateFloating(this, 90)" class="hover:text-amber-400 px-1"><i class="fa-solid fa-rotate-right"></i></button>
-                    <button type="button" title="Toggle Shape" onclick="toggleShapeFloating(this)" class="hover:text-sky-400 px-1"><i class="fa-solid fa-shapes"></i></button>
-                    <button type="button" title="Move to Next Page" onclick="movePageFloating(this, 1)" class="hover:text-emerald-400 px-1"><i class="fa-solid fa-arrow-down"></i></button>
-                    <button type="button" title="Move to Prev Page" onclick="movePageFloating(this, -1)" class="hover:text-emerald-400 px-1"><i class="fa-solid fa-arrow-up"></i></button>
-                    <button type="button" title="Delete" onclick="deleteFloating(this)" class="hover:text-rose-400 px-1"><i class="fa-solid fa-trash"></i></button>
-                `;
-
-                // Resize Handle
-                const handleBR = document.createElement('div');
-                handleBR.className = 'resize-handle handle-br';
-
-                wrapper.appendChild(toolbar);
-                wrapper.appendChild(img);
-                wrapper.appendChild(handleBR);
-
-                targetPage.appendChild(wrapper);
-                setupFloatingInteractions(wrapper, handleBR);
-            };
-            reader.readAsDataURL(file);
-            event.target.value = ''; // Reset input
-        }
-
-        function setupFloatingInteractions(wrapper, handleBR) {
-            let isDragging = false;
-            let isResizing = false;
-            let startX, startY, startLeft, startTop, startWidth, startHeight;
-            let currentRotate = 0;
-
-            wrapper.dataset.rotation = "0";
-            wrapper.dataset.shape = "rect";
-
-            // Click activation
-            wrapper.addEventListener('mousedown', function(e) {
-                if (e.target.classList.contains('resize-handle') || e.target.closest('.image-controls-toolbar')) return;
-                
-                document.querySelectorAll('.floating-image-wrapper').forEach(el => el.classList.remove('active-floating'));
-                wrapper.classList.add('active-floating');
-                activeFloatingImageElement = wrapper;
-
-                isDragging = true;
-                startX = e.clientX;
-                startY = e.clientY;
-                startLeft = wrapper.offsetLeft;
-                startTop = wrapper.offsetTop;
-                e.stopPropagation();
-            });
-
-            handleBR.addEventListener('mousedown', function(e) {
-                isResizing = true;
-                startX = e.clientX;
-                startY = e.clientY;
-                startWidth = wrapper.offsetWidth;
-                startHeight = wrapper.offsetHeight;
-                e.stopPropagation();
-                e.preventDefault();
-            });
-
-            window.addEventListener('mousemove', function(e) {
-                if (isDragging) {
-                    const dx = (e.clientX - startX) / currentDocumentZoom;
-                    const dy = (e.clientY - startY) / currentDocumentZoom;
-                    wrapper.style.left = (startLeft + dx) + 'px';
-                    wrapper.style.top = (startTop + dy) + 'px';
-                } else if (isResizing) {
-                    const dx = (e.clientX - startX) / currentDocumentZoom;
-                    wrapper.style.width = Math.max(50, startWidth + dx) + 'px';
+        function showAnswer() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // Highlight the correct answer
+            Array.from(optionsContainer.children).forEach(btn => {
+                btn.disabled = true; // Disable all options
+                if (btn.textContent === currentQuestion.answer) {
+                    btn.classList.add('correct');
+                } else {
+                    btn.classList.add('incorrect'); // Mark others as incorrect if not selected
                 }
             });
 
-            window.addEventListener('mouseup', function() {
-                isDragging = false;
-                isResizing = false;
-            });
+            feedbackMessageElement.textContent = "The correct answer is highlighted.";
+            feedbackMessageElement.classList.add('incorrect-text'); // Use incorrect-text to signify it wasn't chosen by user
+
+            showExplanation();
+            nextQuestionBtn.disabled = false;
+            showAnswerBtn.disabled = true;
         }
 
-        // Toolbar Helpers for Floating Images
-        function rotateFloating(btn, deg) {
-            const wrapper = btn.closest('.floating-image-wrapper');
-            let rot = parseInt(wrapper.dataset.rotation || "0") + deg;
-            rot = rot % 360;
-            wrapper.dataset.rotation = rot;
-            const img = wrapper.querySelector('img');
-            img.style.transform = `rotate(${rot}deg)`;
+        function showExplanation() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            explanationContainer.textContent = currentQuestion.explanation;
+            explanationContainer.classList.remove('hidden');
         }
 
-        function toggleShapeFloating(btn) {
-            const wrapper = btn.closest('.floating-image-wrapper');
-            const img = wrapper.querySelector('img');
-            const current = wrapper.dataset.shape || 'rect';
-            if (current === 'rect') {
-                img.style.borderRadius = '12px';
-                wrapper.dataset.shape = 'rounded';
-            } else if (current === 'rounded') {
-                img.style.borderRadius = '50%';
-                wrapper.dataset.shape = 'circle';
-            } else {
-                img.style.borderRadius = '0px';
-                wrapper.dataset.shape = 'rect';
-            }
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
         }
 
-        function movePageFloating(btn, dir) {
-            const wrapper = btn.closest('.floating-image-wrapper');
-            const currentPage = wrapper.closest('.a4-page');
-            const allPages = Array.from(document.querySelectorAll('.a4-page'));
-            const idx = allPages.indexOf(currentPage);
-            const targetIdx = idx + dir;
-            if (targetIdx >= 0 && targetIdx < allPages.length) {
-                allPages[targetIdx].appendChild(wrapper);
-            }
+        function endQuiz() {
+            quizContent.classList.add('hidden');
+            quizResults.classList.remove('hidden');
+            finalScoreElement.textContent = `You scored ${score} out of ${quizData.length} questions correctly!`;
+            quizEnded = true;
         }
 
-        function deleteFloating(btn) {
-            const wrapper = btn.closest('.floating-image-wrapper');
-            wrapper.remove();
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            quizEnded = false;
+            quizContent.classList.remove('hidden');
+            quizResults.classList.add('hidden');
+            loadQuestion();
         }
 
-        function updateLiveText() {
-            const student = document.getElementById('input-student-name').value;
-            const roll = document.getElementById('input-roll-no').value;
-            const sClass = document.getElementById('input-class-name').value;
-            const session = document.getElementById('input-session-year').value;
-            const teacher = document.getElementById('input-teacher-name').value;
-            const principal = document.getElementById('input-principal-name').value;
-
-            // Page 1
-            document.getElementById('doc-teacher-1').innerText = teacher;
-            document.getElementById('doc-student-1').innerText = student;
-            document.getElementById('doc-roll-1').innerText = roll;
-            document.getElementById('doc-class-1').innerText = sClass;
-
-            // Page 2 (Certificate)
-            document.getElementById('doc-student-2').innerText = student.startsWith('Mr.') ? student : "Mr. " + student;
-            document.getElementById('doc-class-2').innerText = sClass;
-            document.getElementById('doc-session-2').innerText = session;
-            document.getElementById('doc-teacher-sig').innerText = `(${teacher})`;
-            document.getElementById('doc-principal-sig').innerText = `(${principal})`;
-
-            // Page 3 (Acknowledgement)
-            document.getElementById('doc-principal-ack').innerText = principal;
-            document.getElementById('doc-teacher-ack').innerText = teacher;
-            document.getElementById('doc-student-ack').innerText = student;
-
-            // Page 16 (Bibliography)
-            document.getElementById('doc-session-bib').innerText = session;
-        }
-
-        function zoomDocument(factor) {
-            currentDocumentZoom *= factor;
-            if (currentDocumentZoom < 0.4) currentDocumentZoom = 0.4;
-            if (currentDocumentZoom > 1.6) currentDocumentZoom = 1.6;
-            document.getElementById('document-scale-wrapper').style.transform = `scale(${currentDocumentZoom})`;
-            document.getElementById('zoom-level-text').innerText = Math.round(currentDocumentZoom * 100) + '%';
-        }
-
-        // Export Strict A4 PDF
-        function exportPerfectA4PDF() {
-            const btn = document.getElementById('pdf-export-btn');
-            const originalHTML = btn.innerHTML;
-            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>Exporting PDF...</span>`;
-            btn.disabled = true;
-
-            // Deselect floating images
-            document.querySelectorAll('.floating-image-wrapper').forEach(el => el.classList.remove('active-floating'));
-
-            // Temporarily reset zoom to 1.0 for precise rasterization
-            const wrapper = document.getElementById('document-scale-wrapper');
-            const oldZoom = currentDocumentZoom;
-            wrapper.style.transform = 'scale(1)';
-
-            const element = document.getElementById('full-investigatory-project');
-
-            const opt = {
-                margin: 0,
-                filename: 'Cricket_Analyzer_Investigatory_Project_Vaidik_Nayak.pdf',
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { 
-                    scale: 2, 
-                    useCORS: true, 
-                    logging: false,
-                    letterRendering: true,
-                    scrollY: 0
-                },
-                jsPDF: { 
-                    unit: 'mm', 
-                    format: 'a4', 
-                    orientation: 'portrait',
-                    compress: true
-                },
-                pagebreak: { mode: ['css', 'legacy'] }
-            };
-
-            html2pdf().set(opt).from(element).save().then(() => {
-                btn.innerHTML = originalHTML;
-                btn.disabled = false;
-                wrapper.style.transform = `scale(${oldZoom})`;
-            }).catch(err => {
-                console.error("PDF Export Error:", err);
-                btn.innerHTML = originalHTML;
-                btn.disabled = false;
-                wrapper.style.transform = `scale(${oldZoom})`;
-            });
-        }
-
-        // Initialize on window load
-        window.onload = function() {
-            updateLiveText();
-        };
+        // Initialize the quiz
+        loadQuestion();
     </script>
 </body>
 </html>
